@@ -1,0 +1,5 @@
+profile,avg_latency_ms,p95_latency_ms,avg_tokens,avg_cost_cny,accuracy_pct
+baseline_single_model,18400,29500,14200,0.0325,88.5
+with_db_semantics,12100,19800,10400,0.0218,95.0
+tiered_model_routing,9800,16200,10800,0.0142,93.5
+bm25_only_ablation,11500,18900,10100,0.0205,82.0

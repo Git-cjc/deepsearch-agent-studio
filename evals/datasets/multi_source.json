@@ -1,0 +1,165 @@
+[
+  {
+    "id": "MULTI-01",
+    "suite": "multi_source",
+    "category": "sql_rag",
+    "query": "请先查询数据库找出 RAG 分类下的高频题总数、已整理数和未整理缺口 Top 3（给出题号和频次），再结合我本地知识库中已整理的 RAG 核心笔记，总结我在文档切分与混合检索方面的既有方法论。",
+    "expected_subagents": ["数据库查询助手", "知识库助手"],
+    "forbidden_subagents": ["网络搜索助手"],
+    "expected_numbers": ["64", "43", "21"],
+    "expected_keywords": ["RAG", "切分", "BM25", "来源"],
+    "expected_sources": ["AI与Agent/"],
+    "expected_output": "数据库部分准确汇报 RAG 共 64 题、已整理 43 题、未整理 21 题及未整理代表题（如 Q0796/Q0807/Q0791 等）；知识库部分结合本地 RAG 笔记总结切分与混合检索要点并标注来源路径。",
+    "require_citation": true
+  },
+  {
+    "id": "MULTI-02",
+    "suite": "multi_source",
+    "category": "sql_rag",
+    "query": "请结合数据库统计腾讯和美团共同考过的 Top 5 高频题（含题号、分类与两厂考频），再查阅我本地知识库，给出其中排名第 1 题对应的笔记核心要点与来源出处。",
+    "expected_subagents": ["数据库查询助手", "知识库助手"],
+    "forbidden_subagents": ["网络搜索助手"],
+    "expected_numbers": ["Q0744", "59", "Q0311", "54"],
+    "expected_keywords": ["腾讯", "美团", "RAG", "来源"],
+    "expected_output": "数据库列出腾讯与美团共同考察 Top 5（Q0744 频次59、Q0311 频次54、Q0208 频次33、Q0745 频次32、Q0313 频次30），并从知识库检索 Q0744 RAG 端到端构建与检索生成流程的核心笔记要点。",
+    "require_citation": true
+  },
+  {
+    "id": "MULTI-03",
+    "suite": "multi_source",
+    "category": "sql_rag",
+    "query": "查询数据库中 Agent基础（7 题）和 LLM基础 两个分类中已整理笔记的高频题数量与频次 Top 3，再从本地知识库检索“为什么选固定 Workflow 而不是自由 Agent”（Q0001）的完整核心观点。",
+    "expected_subagents": ["数据库查询助手", "知识库助手"],
+    "forbidden_subagents": ["网络搜索助手"],
+    "expected_numbers": ["Q0001", "22", "Q0002", "16", "Q0024", "15"],
+    "expected_keywords": ["Workflow", "Agent", "来源"],
+    "expected_output": "准确查出 Agent基础 7/7 已整理、LLM基础 16/38 已整理及 Q0001(22次)/Q0002(16次)/Q0024(15次)，并结合本地 01_Agent与LLM基础_高频核心回答.md 总结固定 Workflow 相比自由 Agent 的可控性、确定性、延迟与成本优势。",
+    "require_citation": true
+  },
+  {
+    "id": "MULTI-04",
+    "suite": "multi_source",
+    "category": "sql_rag",
+    "query": "查询数据库中“提示词工程”分类的题量、已整理数量和覆盖率，然后检索本地知识库中关于上下文压缩（Q0208）和运行时动态拼装的核心总结。",
+    "expected_subagents": ["数据库查询助手", "知识库助手"],
+    "forbidden_subagents": ["网络搜索助手"],
+    "expected_numbers": ["40", "17", "42.5"],
+    "expected_keywords": ["提示词工程", "上下文压缩", "来源"],
+    "expected_output": "数据库给出提示词工程共 40 题、已整理 17 题（42.5%），知识库结合提示词工程笔记总结上下文压缩触发策略与运行时动态拼装方法并注明出处。",
+    "require_citation": true
+  },
+  {
+    "id": "MULTI-05",
+    "suite": "multi_source",
+    "category": "sql_web",
+    "query": "请先查业务库找出“Agent评测”分类中未整理笔记的频次 Top 3 题目（给题号、频次与大厂命中），再联网检索当前业界主流 Agent 评测框架（如 DeepEval / LangSmith / Ragas 等）的实践建议，附上 URL。",
+    "expected_subagents": ["数据库查询助手", "网络搜索助手"],
+    "expected_numbers": ["Q1384", "39", "Q1385", "20", "Q1386", "18"],
+    "expected_keywords": ["Agent评测", "DeepEval", "http"],
+    "expected_output": "数据库精准查出 Q1384(39次/大厂21)、Q1385(20次/大厂10)、Q1386(18次/大厂10)均未整理，并联网补充主流 Agent 评测分层方法与框架 URL。",
+    "require_citation": true,
+    "require_url": true
+  },
+  {
+    "id": "MULTI-06",
+    "suite": "multi_source",
+    "category": "sql_web",
+    "query": "先在业务库统计“Agent安全”分类的题量及频次 Top 3（注明是否已整理笔记），再联网检索 Prompt Injection 与 Agent 工具沙箱防御的最新公开最佳实践（如 OWASP LLM Top 10），附来源链接。",
+    "expected_subagents": ["数据库查询助手", "网络搜索助手"],
+    "expected_numbers": ["32", "Q1580", "17", "Q1581", "11"],
+    "expected_keywords": ["Prompt Injection", "OWASP", "http"],
+    "expected_output": "数据库查出 Agent安全共 32 题、已整理 0 题，Top 3 为 Q1580(17次)、Q1581(11次)、Q1583/Q1582(8次)，并结合联网公开安全规范给出分层防御措施与 URL。",
+    "require_citation": true,
+    "require_url": true
+  },
+  {
+    "id": "MULTI-07",
+    "suite": "multi_source",
+    "category": "rag_web",
+    "query": "先从我的本地知识库检索“工具很多时 Agent 如何做 Tool Routing 与权限控制”的已有笔记观点，再联网补充 2025-2026 年主流框架在工具动态发现/路由方面的最新做法，分别标明笔记来源和网页链接。",
+    "expected_subagents": ["知识库助手", "网络搜索助手"],
+    "forbidden_subagents": ["数据库查询助手"],
+    "expected_keywords": ["Tool Routing", "来源", "http"],
+    "expected_output": "先基于 LLM工具调用面试题.md 等本地笔记说明两级工具召回与减少上下文膨胀思路，再联网补充最新工具路由/动态加载实践并同时列出笔记来源与网页 URL。",
+    "require_citation": true,
+    "require_url": true
+  },
+  {
+    "id": "MULTI-08",
+    "suite": "multi_source",
+    "category": "rag_web",
+    "query": "结合我本地知识库中关于 Agent Memory（记忆系统）的整理内容，再联网检索 2025-2026 年主流 Agent Memory 方案（如 Mem0 / Zep / LangGraph Store）的新进展，形成结构化对比并标明双源出处。",
+    "expected_subagents": ["知识库助手", "网络搜索助手"],
+    "forbidden_subagents": ["数据库查询助手"],
+    "expected_keywords": ["Memory", "来源", "http"],
+    "expected_output": "结合本地 Agent 架构笔记中的短期/长期/情景记忆设计，并与联网检索到的 Mem0/Zep/LangGraph Store 等工程实践对比，标注知识库来源与 URL。",
+    "require_citation": true,
+    "require_url": true
+  },
+  {
+    "id": "MULTI-09",
+    "suite": "multi_source",
+    "category": "three_source_md",
+    "query": "请结合数据库高频题统计（RAG 与 Agent评测 分类）、本地知识库已有 RAG 笔记以及联网最新资料，撰写一份《RAG 与 Agent 评测高频考点复盘报告》并保存为 Markdown 文件 `rag_eval_review.md`，报告必须包含“数据统计概览”、“已有知识库精华”、“外部前沿补盲”和“行动建议”四个章节。",
+    "expected_subagents": ["数据库查询助手", "知识库助手", "网络搜索助手"],
+    "expected_tools": ["Markdown文档生成工具"],
+    "expected_artifacts": {
+      "markdown": true,
+      "pdf": false,
+      "required_sections": ["数据统计概览", "已有知识库精华", "外部前沿补盲", "行动建议"]
+    },
+    "expected_numbers": ["64", "72", "Q1384"],
+    "expected_keywords": ["来源", "http"],
+    "expected_output": "联动三类助手获取真实事实后生成包含 4 个必备章节的 Markdown 报告，引用数据库口径、知识库路径和网页 URL。",
+    "require_citation": true,
+    "require_url": true
+  },
+  {
+    "id": "MULTI-10",
+    "suite": "multi_source",
+    "category": "three_source_pdf",
+    "query": "请综合业务库中字节跳动的高频未整理缺口、本地知识库中 Prompt Cache 与 RAG 精讲要点以及联网公开实践，生成 Markdown 报告 `bytedance_prep_report.md` 并转换为 PDF `bytedance_prep_report.pdf`，包含“高频缺口分析”、“核心原理复盘”和“冲刺复习计划”章节。",
+    "expected_subagents": ["数据库查询助手", "知识库助手", "网络搜索助手"],
+    "expected_tools": ["Markdown文档生成工具", "Markdown转PDF工具"],
+    "expected_artifacts": {
+      "markdown": true,
+      "pdf": true,
+      "required_sections": ["高频缺口分析", "核心原理复盘", "冲刺复习计划"]
+    },
+    "expected_keywords": ["字节", "Prompt Cache", "来源", "http"],
+    "expected_output": "成功生成可读非空的 Markdown 与 PDF 交付物，涵盖三源真实数据与必备章节。",
+    "require_citation": true,
+    "require_url": true
+  },
+  {
+    "id": "MULTI-11",
+    "suite": "multi_source",
+    "category": "file_sql_rag",
+    "fixture_files": ["evals/fixtures/mock_bytedance_interview_2026.md"],
+    "query": "请读取我上传的面经 mock_bytedance_interview_2026.md，对照业务数据库核实其中提到的 Prompt Cache、Agent 评测、多租户隔离与 LRU 手撕题在高频题库中的考频和是否已整理笔记，并结合本地知识库梳理“已有笔记覆盖项”与“待补盲点”。",
+    "expected_subagents": ["数据库查询助手", "知识库助手"],
+    "expected_tools": ["文件内容读取工具"],
+    "expected_numbers": ["Q1384", "H110"],
+    "expected_keywords": ["Prompt Cache", "LRU", "已整理", "未整理"],
+    "expected_output": "先读取上传面经，再关联数据库验证 Prompt Cache(Q0025已整理)、Agent评测(Q1384未整理)、多租户隔离(Q1583未整理)、LRU(H110频次10)并对照知识库给出复习盲点清单。",
+    "require_citation": true
+  },
+  {
+    "id": "MULTI-12",
+    "suite": "multi_source",
+    "category": "file_sql",
+    "fixture_files": ["evals/fixtures/agent_latency_benchmark.csv"],
+    "query": "请先读取我上传的 agent_latency_benchmark.csv 性能基准表，再查询业务库中 notes 表的笔记规模与 knowledge_questions 的总题量，综合给出一份关于“语义层与分级路由收益评估”的简短结论（无需生成文件）。",
+    "expected_subagents": ["数据库查询助手"],
+    "forbidden_subagents": ["网络搜索助手"],
+    "expected_tools": ["文件内容读取工具"],
+    "expected_numbers": ["27", "732", "95.0", "0.0142"],
+    "expected_keywords": ["with_db_semantics", "tiered_model_routing"],
+    "expected_artifacts": {
+      "markdown": false,
+      "pdf": false,
+      "forbid_extra_files": true
+    },
+    "expected_output": "结合上传 CSV 中的延迟/成本/准确率数据与业务库 27 篇笔记、732 题规模，直接输出结构化分析，不额外生成文件。"
+  }
+]
