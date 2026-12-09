@@ -1,0 +1,215 @@
+{
+  "passed": true,
+  "generated_at": "2026-11-30T09:39:13.476610+00:00",
+  "summary": {
+    "notes": 27,
+    "questions": 732,
+    "company_stats": 1151,
+    "repairs_applied": 10,
+    "total_checks": 15,
+    "passed_checks": 14,
+    "error_checks_failed": 0,
+    "warning_checks_flagged": 1
+  },
+  "repairs": [
+    {
+      "entity": "notes.title",
+      "target": "后端与计算机基础/MySQL/mysql知识体系.md",
+      "before": "**一、整体分析：这 5 份文档覆盖了 MySQL 的哪些部分？**",
+      "after": "MySQL 知识体系",
+      "reason": "一级标题为章节编号，回退规范化文件名；拼写规范化(mysql -> MySQL)"
+    },
+    {
+      "entity": "notes.title",
+      "target": "后端与计算机基础/MySQL/事务面试题.md",
+      "before": "**MySQL 事务隔离级别与 MVCC 核心面试题**",
+      "after": "MySQL 事务隔离级别与 MVCC 核心面试题",
+      "reason": "剥离 Markdown 装饰标记"
+    },
+    {
+      "entity": "notes.title",
+      "target": "后端与计算机基础/MySQL/架构、日志、内存.md",
+      "before": "**MySQL 核心面试题总结（架构、Buffer Pool、日志机制）**",
+      "after": "MySQL 核心面试题总结（架构、Buffer Pool、日志机制）",
+      "reason": "剥离 Markdown 装饰标记"
+    },
+    {
+      "entity": "notes.title",
+      "target": "后端与计算机基础/MySQL/索引常见面试题.md",
+      "before": "**MySQL 索引核心面试题（20 题）**",
+      "after": "MySQL 索引核心面试题（20 题）",
+      "reason": "剥离 Markdown 装饰标记"
+    },
+    {
+      "entity": "notes.title",
+      "target": "后端与计算机基础/MySQL/锁.md",
+      "before": "**一、MySQL 锁的基础概念（6 题）**",
+      "after": "MySQL 锁机制面试核心问答（共 32 题）",
+      "reason": "一级标题为章节编号，改用文首粗体总标题"
+    },
+    {
+      "entity": "notes.title",
+      "target": "后端与计算机基础/Redis/reids高频.md",
+      "before": "reids高频",
+      "after": "Redis高频",
+      "reason": "拼写规范化(reids -> Redis)"
+    },
+    {
+      "entity": "notes.title",
+      "target": "AI与Agent/AI专项题库/Agent面试题.md",
+      "before": "用户最终目标",
+      "after": "Agent面试题",
+      "reason": "跳过代码块内伪一级标题，回退文件名"
+    },
+    {
+      "entity": "notes.title",
+      "target": "后端与计算机基础/计算机网络/1.TCP_IP网络模型有哪几层.md",
+      "before": "**TCP/IP 网络模型核心面试题（背诵版）**",
+      "after": "TCP/IP 网络模型核心面试题（背诵版）",
+      "reason": "剥离 Markdown 装饰标记"
+    },
+    {
+      "entity": "notes.title",
+      "target": "后端与计算机基础/计算机网络/2.键入网址到网页显示期间发生了什么.md",
+      "before": "**面试题：在浏览器输入 URL 到网页显示，整个过程发生了什么？**",
+      "after": "面试题：在浏览器输入 URL 到网页显示，整个过程发生了什么？",
+      "reason": "剥离 Markdown 装饰标记"
+    },
+    {
+      "entity": "notes.title",
+      "target": "后端与计算机基础/计算机网络/3.HTTP常见面试题.md",
+      "before": "**HTTP 常见面试题核心总结（背诵版）**",
+      "after": "HTTP 常见面试题核心总结（背诵版）",
+      "reason": "剥离 Markdown 装饰标记"
+    }
+  ],
+  "checks": [
+    {
+      "name": "notes_primary_key_unique",
+      "severity": "error",
+      "passed": true,
+      "detail": "notes.note_id 主键唯一性校验",
+      "affected_count": 0,
+      "samples": []
+    },
+    {
+      "name": "notes_file_path_unique",
+      "severity": "error",
+      "passed": true,
+      "detail": "notes.file_path 唯一性校验",
+      "affected_count": 0,
+      "samples": []
+    },
+    {
+      "name": "notes_required_fields_non_empty",
+      "severity": "error",
+      "passed": true,
+      "detail": "notes 必填字段非空且 word_count > 0",
+      "affected_count": 0,
+      "samples": []
+    },
+    {
+      "name": "notes_title_cleanliness",
+      "severity": "error",
+      "passed": true,
+      "detail": "notes.title 无残留 Markdown 粗体、已知拼写错误或伪章节标题",
+      "affected_count": 0,
+      "samples": []
+    },
+    {
+      "name": "notes_files_exist_on_disk",
+      "severity": "error",
+      "passed": true,
+      "detail": "notes.file_path 在本地知识库目录均存在对应文件",
+      "affected_count": 0,
+      "samples": []
+    },
+    {
+      "name": "notes_no_base64_or_local_uri_leak",
+      "severity": "error",
+      "passed": true,
+      "detail": "同步后的 Markdown 文档零残留 base64 图片与本机 file:///Users 路径",
+      "affected_count": 0,
+      "samples": []
+    },
+    {
+      "name": "questions_primary_key_unique",
+      "severity": "error",
+      "passed": true,
+      "detail": "knowledge_questions.question_code 主键唯一",
+      "affected_count": 0,
+      "samples": []
+    },
+    {
+      "name": "questions_code_format",
+      "severity": "error",
+      "passed": true,
+      "detail": "question_code 符合规范格式 Q0001/H001",
+      "affected_count": 0,
+      "samples": []
+    },
+    {
+      "name": "questions_min_frequency_gate",
+      "severity": "error",
+      "passed": true,
+      "detail": "knowledge_questions 严格满足 frequency >= 2 口径",
+      "affected_count": 0,
+      "samples": []
+    },
+    {
+      "name": "questions_note_fk_consistency",
+      "severity": "error",
+      "passed": true,
+      "detail": "has_note_answer 与 note_id 外键引用一致",
+      "affected_count": 0,
+      "samples": []
+    },
+    {
+      "name": "company_stats_fk_and_positive_hits",
+      "severity": "error",
+      "passed": true,
+      "detail": "question_company_stats 外键完整且 company 非空、hit_count > 0",
+      "affected_count": 0,
+      "samples": []
+    },
+    {
+      "name": "company_stats_question_company_unique",
+      "severity": "error",
+      "passed": true,
+      "detail": "(question_code, company) 组合无重复明细行",
+      "affected_count": 0,
+      "samples": []
+    },
+    {
+      "name": "big_tech_hits_reconciliation",
+      "severity": "error",
+      "passed": true,
+      "detail": "knowledge_questions.big_tech_hits 与 question_company_stats 聚合值 100% 对账",
+      "affected_count": 0,
+      "samples": []
+    },
+    {
+      "name": "big_tech_hits_within_frequency",
+      "severity": "warning",
+      "passed": true,
+      "detail": "审计是否存在 big_tech_hits > frequency（可能因同一面经多厂合并或来源标注差异）",
+      "affected_count": 0,
+      "samples": []
+    },
+    {
+      "name": "notes_markdown_heading_structure",
+      "severity": "warning",
+      "passed": false,
+      "detail": "审计缺少标准 H2/H3 标题结构的笔记（影响按章节细粒度分块）",
+      "affected_count": 2,
+      "samples": [
+        "note_id=18(AI与Agent/AI专项题库/Agent面试题.md)",
+        "note_id=20(AI与Agent/AI专项题库/LangChain框架面试题.md)"
+      ]
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "[notes_markdown_heading_structure] 审计缺少标准 H2/H3 标题结构的笔记（影响按章节细粒度分块） (affected=2, samples=['note_id=18(AI与Agent/AI专项题库/Agent面试题.md)', 'note_id=20(AI与Agent/AI专项题库/LangChain框架面试题.md)'])"
+  ]
+}
