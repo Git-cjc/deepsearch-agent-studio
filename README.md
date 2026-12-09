@@ -167,7 +167,7 @@ flowchart LR
 
 ### 环境要求
 - Python `3.12` + [`uv`](https://docs.astral.sh/uv/)
-- Node.js `20+` + `pnpm`
+- Node.js `22+` + `pnpm`
 - Docker & Docker Compose
 
 ### 方式一：Docker Compose 一键启动（推荐）

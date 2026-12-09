@@ -6,7 +6,7 @@ Thank you for considering contributing to **DeepSearch Agent Studio**! Whether i
 
 ### Prerequisites
 - Python `3.12` and [`uv`](https://docs.astral.sh/uv/)
-- Node.js `20+` and `pnpm`
+- Node.js `22+` and `pnpm`
 - Docker & Docker Compose (for MySQL, PostgreSQL + `pgvector`, and Redis)
 
 ### Backend Setup
